@@ -1222,10 +1222,11 @@
     height: 56dvh;
   }
   .panel.is-full {
-    height: calc(100dvh - var(--header-h) - 6px);
+    height: calc(100dvh - 68px - env(safe-area-inset-top, 0px));
   }
   .panel.is-dragging {
     transition: none;
+    user-select: none;
   }
 
   .sheet-handle {
@@ -1233,13 +1234,17 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 24px;
+    height: 32px;
     flex: none;
     touch-action: none;
+    cursor: grab;
+  }
+  .sheet-handle:active {
+    cursor: grabbing;
   }
   .sheet-handle span {
-    width: 40px;
-    height: 4px;
+    width: 44px;
+    height: 5px;
     border-radius: 99px;
     background: var(--line-strong);
   }
@@ -1249,8 +1254,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 0 18px 9px;
+    padding: 0 18px 10px;
     flex: none;
+    touch-action: none;
+    cursor: grab;
   }
   .sheet-summary strong {
     display: block;

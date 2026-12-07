@@ -19,7 +19,7 @@ import {
 } from "./render.js";
 import { navigateHref, positionNavPill, setView } from "./router.js";
 import { closeDetail, focusKelurahan, focusSearch, openItem } from "./actions.js";
-import { currentSheet, cycleSheet, setSheet, updateSheetOffset } from "./sheet.js";
+import { bindSheetDrag, updateSheetOffset } from "./sheet.js";
 import { applyFilterDialog, openFilterDialog, resetFilterDialog } from "./filters.js";
 import { locate } from "./geolocate.js";
 import { ensureBuffersData } from "./data.js";
@@ -186,11 +186,7 @@ export function bindStatic() {
   });
 
   // ------------------------------------------------------------ Panel bawah
-  els.sheetHandle.addEventListener("click", cycleSheet);
-  els.sheetSummary?.addEventListener("click", (event) => {
-    if (event.target.closest("#sheetFilterBtn")) return;
-    if (currentSheet() === "peek") setSheet("half");
-  });
+  bindSheetDrag();
 
   // ---------------------------------------------------------------- Detail
   els.detail.addEventListener("click", async (event) => {
